@@ -30,7 +30,7 @@ pridá, upraví a zmaže komponent
 pridá, upraví a zmaže kategóriu
 
 ## Plánované entity
-User – id, meno, email, heslo (hash), rola.
+User – id, meno, heslo (hash), rola.
 Category – typ komponentu (CPU, základná doska, RAM...). Atribúty: id, názov.
 Manufacturer – výrobca (AMD, Intel, ASUS...). Atribúty: id, názov. Dáta sa naimportujú pri prvom spustení.
 Component – id, názov, popis, cena, socket, typ pamäte, category_id, manufacturer_id. Stĺpce socket a typ pamäte sa vypĺňajú len tam, kde dávajú zmysel, a podľa nich sa kompatibilita vyhodnocuje.
@@ -61,3 +61,17 @@ Rozširujúce funkcie
 upload fotky komponentu
 kontrola príkonu zdroja
 porovnávanie komponentov vedľa seba
+
+
+# Testovacie ucty
+
+- admin 
+    - opravnenia: pridavat,upravovat, mazat komponenty a kategorie, ma pristup k celej stránke
+    - prihlasovacie meno: admin; prihlasovacie heslo: admin
+
+- user
+    - opravnenia: moze prezerat domovksu stranku s katalogom komponentov a pouzivat podstranku s kontrolou kompatibility komponentov
+    - prihlasovancie meno: user; prihlasovacie heslo: user
+
+- neprihlásený
+    - oprávnenia: môže prezerat len katalóg, pre sprístupnenie ďalších funkcionalít musí sa prihlásiť alebo zaregistrovať

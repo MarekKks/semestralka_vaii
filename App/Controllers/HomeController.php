@@ -27,6 +27,9 @@ class HomeController extends BaseController
      */
     public function authorize(Request $request, string $action): bool
     {
+        if ($action === 'compatibility') {
+            return $this->user->isLoggedIn();
+        }
         return true;
     }
 
@@ -54,4 +57,5 @@ class HomeController extends BaseController
     {
         return $this->html();
     }
+
 }

@@ -7,6 +7,17 @@
 $view->setLayout('auth');
 ?>
 
+<header class="container-fluid d-flex justify-content-between align-items-center hlavna-navigacia">
+    <div class="d-flex align-items-center gap-3 gap-md-4 navigacia-obalka">
+        <a class="navigacia-link logo" href="<?= $link->url("home.index") ?>"> PCBuilder</a>
+        <nav class="d-flex gap-2 navigacia">
+            <a class="navigacia-link " href="<?= $link->url("home.index") ?>">Katalóg</a>
+        </nav>
+    </div>
+</header>
+
+
+
 <div class="container">
     <div class="row">
         <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
@@ -31,8 +42,12 @@ $view->setLayout('auth');
                         <div class="text-center">
                             <button class="btn btn-primary" type="submit" name="submit">Log in
                             </button>
-                        </div>
+                        
                     </form>
+                    <a class="btn btn-primary" type="submit" name="submit" href="<?= $link->url("home.index") ?>">
+                        Back to home
+                    </a>
+                        </div>
                 </div>
             </div>
         </div>

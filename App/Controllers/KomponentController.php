@@ -72,4 +72,8 @@ class KomponentController extends BaseController
         }
         return $komponent;
     }
+    public function authorize(Request $request, string $action): bool
+    {
+        return $this->user->isLoggedIn() && $this->user->getRole() === 'admin';
+    }
 }

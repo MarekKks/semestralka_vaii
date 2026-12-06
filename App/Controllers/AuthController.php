@@ -8,6 +8,7 @@ use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use Framework\Http\Responses\ViewResponse;
+use App\Models\User;
 
 /**
  * Class AuthController
@@ -49,7 +50,7 @@ class AuthController extends BaseController
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                return $this->redirect($this->url("home.index"));
             }
         }
 
@@ -68,6 +69,44 @@ class AuthController extends BaseController
     public function logout(Request $request): Response
     {
         $this->app->getAuthenticator()->logout();
+        return $this->redirect($this->url('home.index'));
+    }
+
+    public function register(Request $request): Response
+    {
+        if ($this->user->isLoggedIn()) {
+            return $this->redirect($this->url("home.index"));
+        }
+
+        if ($request->hasValue('submit')) {
+            $username = $request->value('username');
+            $password = $request->value('password');
+
+            // Check if the username already exists
+            if ($this->userExists($username)) {
+                $message = 'Username already exists';
+                return $this->html(compact("message"));
+            } else {
+                $novy = new User();
+                $novy->setMeno($username);
+                $novy->setHesloHash(password_hash($password, PASSWORD_DEFAULT));
+                $novy->setRole('user');
+                $novy->save();
+
+            return $this->redirect($this->url('auth.login'));
+            }
+        } 
         return $this->html();
     }
+    private function userExists(string $username): bool
+    {
+        foreach (User::getAll() as $u) {
+            if (strcasecmp($u->getMeno(), $username) === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
+
+
