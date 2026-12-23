@@ -27,8 +27,8 @@
             <?php if ($user->isLoggedIn()) { ?>
             <a class="navigacia-link" href="<?= $link->url('home.compatibility') ?>">Kontrola kompatibility</a>
                 <?php if ($user->getRole() === 'admin') { ?>
-                    <a class="navigacia-link" href="<?= $link->url('komponent.index') ?>">Správa komponentov</a>
-                    <a class="navigacia-link" href="<?= $link->url('kategoria.index') ?>">Správa kategórií</a>
+                    <a class="navigacia-link" href="<?= $link->url('cpu.index')?>">Sprava procesorov</a>
+                    <a class="navigacia-link" href="<?= $link->url('motherboard.index')?>">Sprava maticnych dosiek</a>
                 <?php } ?>
             <?php } ?>
         </nav>

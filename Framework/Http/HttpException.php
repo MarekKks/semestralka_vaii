@@ -95,7 +95,7 @@ class HttpException extends Exception
      * @param null $message Custom error message (if not provided, a standard message is used)
      * @param Throwable|null $previous Optional previous exception for exception chaining
      */
-    public function __construct(int $statusCode, $message = null, Throwable $previous = null)
+    public function __construct(int $statusCode, $message = null, ?Throwable $previous = null) // ?Throwable - pretože implicitné povolenie hodnoty null je od PHP 8.4 zastarané.
     {
         parent::__construct(
             $message ? $message : self::$statusCodeMessages[$statusCode],

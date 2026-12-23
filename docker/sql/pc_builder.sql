@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS `cpus` (
     `name` VARCHAR(100) NOT NULL,
     `price` DECIMAL(10, 2) NOT NULL,
     `manufacturer_id` INT NOT NULL,
-    `socket_id` INT NOT NULL,
+    `socket_id` INT NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `motherboards` (
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `motherboards` (
     `price` DECIMAL(10, 2) NOT NULL,
     `manufacturer_id` INT NOT NULL,
     `socket_id` INT NOT NULL,
-    `memory_type` VARCHAR(20) NOT NULL,
+    `memory_type` VARCHAR(20) NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `rams` (
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `rams` (
     `name` VARCHAR(100) NOT NULL,
     `price` DECIMAL(10, 2) NOT NULL,
     `manufacturer_id` INT NOT NULL,
-    `memory_type` VARCHAR(20) NOT NULL,
+    `memory_type` VARCHAR(20) NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `sockets` (
