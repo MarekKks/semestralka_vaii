@@ -6,7 +6,7 @@ use Framework\Core\Model;
 
 Class Motherboard extends Model {
 
-    protected static ?array $fillable = ["name", "price", "manufacturer_id", "socket_id", "memory_type"]; //
+    protected static ?array $fillable = ["name", "price", "manufacturer_id", "socket_id", "memory_type_id"]; //
 
     protected ?int $id = null;
     protected ?string $name = null;
@@ -14,7 +14,7 @@ Class Motherboard extends Model {
     protected ?int $manufacturer_id = null;
     protected ?int $socket_id = null;
 
-    protected ?string $memory_type = null;
+    protected ?int $memory_type_id = null;
 
     public function getId() : ?int {
         return $this->id;
@@ -36,8 +36,8 @@ Class Motherboard extends Model {
         return $this->socket_id;
     }
 
-    public function getMemoryType() : ?string {
-        return $this->memory_type;
+    public function getMemoryTypeId() : ?int {
+        return $this->memory_type_id;
     }
 
     public function setName(?string $name) : void {
@@ -56,8 +56,8 @@ Class Motherboard extends Model {
         $this->socket_id = $id;
     }
 
-    public function setMemoryType(?string $memory_type) : void {
-        $this->memory_type = $memory_type;
+    public function setMemoryTypeId(?int $memoryType) : void {
+        $this->memory_type_id = $memoryType;
     }
 }
 ?>

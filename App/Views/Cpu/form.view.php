@@ -1,0 +1,43 @@
+<?php
+
+/** @var \App\Models\Cpu $cpu */
+/** @var \App\Models\Socket[] $sockets */
+/** @var \App\Models\Manufacturer[] $manufacturers */
+/** @var Framework\Support\LinkGenerator $link */
+?>
+
+<form method="post" action="<?= $link->url('cpu.save')?>">
+    <input type="hidden" name="id" value="<?= $cpu->getId()?>">
+
+    <label for="name">Názov CPU</label>
+    <textarea class="form-control" name="name" id="name"><?= e($cpu->getName()) ?></textarea>
+    <label for="price">Cena CPU</label>
+    <textarea class="form-control" name="price" id="price"><?= e($cpu->getPrice()) ?></textarea>
+
+    <label for="manufacturer_id">Výrobca CPU</label>
+    <select name="manufacturer_id" id="manufacturer_id">
+        <?php foreach ($manufacturers ?? [] as $manufacturer) { ?>
+            <?php if ($cpu->getSocketId() == $manufacturer->getId()) {?>
+                <option value="<?= $manufacturer->getId()?>" selected><?= e($manufacturer->getName()) ?></option>
+               
+            <?php } else {?>
+             <option value="<?= $manufacturer->getId()?>"><?= e($manufacturer->getName()) ?></option>
+             <?php }?>
+        <?php }?>
+    </select>
+
+    <label for="socket_id">Pätica CPU</label>
+    <select name="socket_id" id="socket_id">
+        <?php foreach ($sockets ?? [] as $socket) { ?>
+            <?php if ($cpu->getSocketId() == $socket->getId()) {?>
+                <option value="<?= $socket->getId()?>" selected><?= e($socket->getName()) ?></option>
+               
+            <?php } else {?>
+             <option value="<?= $socket->getId()?>"><?= e($socket->getName()) ?></option>
+             <?php }?>
+        <?php }?>
+    </select>
+
+    <button type="submit">Uložiť</button>
+
+</form>
