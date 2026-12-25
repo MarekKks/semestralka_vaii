@@ -29,6 +29,7 @@
                 <?php if ($user->getRole() === 'admin') { ?>
                     <a class="navigacia-link" href="<?= $link->url('cpu.index')?>">Sprava procesorov</a>
                     <a class="navigacia-link" href="<?= $link->url('motherboard.index')?>">Sprava maticnych dosiek</a>
+                    <a class="navigacia-link" href="<?= $link->url('ram.index')?>">Sprava RAM</a>
                 <?php } ?>
             <?php } ?>
         </nav>

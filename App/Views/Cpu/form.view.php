@@ -17,7 +17,7 @@
     <label for="manufacturer_id">Výrobca CPU</label>
     <select name="manufacturer_id" id="manufacturer_id">
         <?php foreach ($manufacturers ?? [] as $manufacturer) { ?>
-            <?php if ($cpu->getSocketId() == $manufacturer->getId()) {?>
+            <?php if ($cpu->getManufacturerId() == $manufacturer->getId()) {?>
                 <option value="<?= $manufacturer->getId()?>" selected><?= e($manufacturer->getName()) ?></option>
                
             <?php } else {?>
