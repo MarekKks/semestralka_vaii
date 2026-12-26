@@ -2,6 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Models\Cpu;
+use App\Models\Ram;
+use App\Models\Motherboard;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -17,21 +20,6 @@ use Framework\Http\Responses\Response;
  */
 class HomeController extends BaseController
 {
-    /**
-     * Authorizes controller actions based on the specified action name.
-     *
-     * In this implementation, all actions are authorized unconditionally.
-     *
-     * @param string $action The action name to authorize.
-     * @return bool Returns true, allowing all actions.
-     */
-    public function authorize(Request $request, string $action): bool
-    {
-        if ($action === 'compatibility') {
-            return $this->user->isLoggedIn();
-        }
-        return true;
-    }
 
     /**
      * Displays the default home page.
@@ -42,19 +30,11 @@ class HomeController extends BaseController
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        return $this->html([
+            'cpus' => Cpu::getAll(),
+            'motherboards' => Motherboard::getAll(),
+            'rams' => Ram::getAll()
+        ]);
     }
 
-    /**
-     * Displays the contact page.
-     *
-     * This action serves the HTML view for the contact page, which is accessible to all users without any
-     * authorization.
-     *
-     * @return Response The response object containing the rendered HTML for the contact page.
-     */
-    public function compatibility(Request $request): Response
-    {
-        return $this->html();
-    }
 }

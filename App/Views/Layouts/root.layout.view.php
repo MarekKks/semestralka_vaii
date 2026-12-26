@@ -25,7 +25,7 @@
         <nav class="d-flex gap-2 navigacia">
             <a class="navigacia-link " href="<?= $link->url("home.index") ?>">Katalóg</a>
             <?php if ($user->isLoggedIn()) { ?>
-            <a class="navigacia-link" href="<?= $link->url('home.compatibility') ?>">Kontrola kompatibility</a>
+            <a class="navigacia-link" href="<?= $link->url('compatibility.index') ?>">Kontrola kompatibility</a>
                 <?php if ($user->getRole() === 'admin') { ?>
                     <a class="navigacia-link" href="<?= $link->url('cpu.index')?>">Sprava procesorov</a>
                     <a class="navigacia-link" href="<?= $link->url('motherboard.index')?>">Sprava maticnych dosiek</a>
