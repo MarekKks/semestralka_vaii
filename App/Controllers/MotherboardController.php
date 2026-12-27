@@ -55,50 +55,38 @@ class MotherboardController extends BaseController {
             $isEdit = (int) $request->value('id') > 0;
             $motherboard = $isEdit ? $this->findMotherboard($request) : new Motherboard();
 
+            $memoryType = $data['memory_type_id'] ?? null;
+            $manufacturer = $data['manufacturer_id'] ?? null;
+            $socket = $data['socket_id'] ?? null;
+
             $name = $data['name'] ?? null;
             $price = $data['price'] ?? null;
 
-            if($name === null || $price === null) {
-                if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'motherboard' => $motherboard,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'motherboard' => $motherboard,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+            if($name === null || $price === null || $memoryType === null || $manufacturer === null || $socket === null) {
+                $error = 'Musia byt vyplnenen vsetky polozky';
+                return $this->erroMessage($isEdit, $error, $motherboard);
             }
-            
 
-            if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
-                 if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'motherboard' => $motherboard,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'motherboard' => $motherboard,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+            if(!is_numeric($memoryType) || !is_numeric($manufacturer) || !is_numeric($socket) ) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $motherboard);
+            }
+
+            if($memoryType < 0 || $manufacturer < 0 || $socket < 0) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $motherboard);
+            }
+
+            if(Socket::getOne($socket) == null || Manufacturer::getOne($manufacturer) == null || MemoryType::getOne($memoryType) == null) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $motherboard);
             }
             
+            if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
+                 $error = 'Musia byt vyplnene vsetky polozky';
+                 return $this->erroMessage($isEdit, $error, $motherboard);
+            }
+
             $motherboard->setFromRequest($request);
             $motherboard->save();
             return $this->redirect($this->url('motherboard.index'));
@@ -124,5 +112,23 @@ class MotherboardController extends BaseController {
         return $motherboard;
     }
 
+    private function erroMessage(bool $isEdit,string $error,Motherboard $motherboard): Response {
+        if($isEdit) {
+            return $this->html([
+                'error' => $error,
+                'motherboard' => $motherboard,
+                'sockets' => Socket::getAll(),
+                'manufacturers' => Manufacturer::getAll(),
+                'memoryTypes' => MemoryType::getAll()
+            ], 'edit');
+        } else {
+            return $this->html([
+                'error' => $error,
+                'motherboard' => $motherboard,
+                'sockets' => Socket::getAll(),
+                'manufacturers' => Manufacturer::getAll(),
+                'memoryTypes' => MemoryType::getAll()
+            ], 'add');
+        }
+    }
 }
-?>

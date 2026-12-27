@@ -46,52 +46,40 @@ class RamController extends BaseController {
     public function save(Request $request): Response {
         if ($request->isPost() && $this->user->isLoggedIn() && $this->user->getRole() == 'admin') {
 
-            $data = $request->post();
+           $data = $request->post();
             $error = null;
             $isEdit = (int) $request->value('id') > 0;
             $ram = $isEdit ? $this->findRam($request) : new Ram();
 
+            $memoryType = $data['memory_type_id'] ?? null;
+            $manufacturer = $data['manufacturer_id'] ?? null;
+
             $name = $data['name'] ?? null;
             $price = $data['price'] ?? null;
 
-            if($name === null || $price === null) {
-                if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'ram' => $ram,
-                        'memoryTypes' => MemoryType::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'ram' => $ram,
-                        'memoryTypes' => MemoryType::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+            if($name === null || $price === null || $memoryType === null || $manufacturer === null) {
+                $error = 'Musia byt vyplnenen vsetky polozky';
+                return $this->erroMessage($isEdit, $error, $ram);
             }
 
+            if(!is_numeric($memoryType) || !is_numeric($manufacturer)) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $ram);
+            }
+
+            if($memoryType < 0 || $manufacturer < 0) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $ram);
+            }
+
+            if(Manufacturer::getOne($manufacturer) == null || MemoryType::getOne($memoryType) == null) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $ram);
+            }
+            
             if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
-                 if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'ram' => $ram,
-                        'memoryTypes' => MemoryType::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'ram' => $ram,
-                        'memoryTypes' => MemoryType::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+                 $error = 'Musia byt vyplnene vsetky polozky';
+                 return $this->erroMessage($isEdit, $error, $ram);
             }
 
             $ram->setFromRequest($request);
@@ -117,6 +105,24 @@ class RamController extends BaseController {
             throw new HttpException(404, 'Matičná doska neexistuje.');
         }
         return $ram;
+    }
+    
+    private function erroMessage(bool $isEdit, string $error, Ram $ram): Response {
+        if($isEdit) {
+            return $this->html([
+                'error' => $error,
+                'cpu' => $ram,
+                'memoryTypes' => MemoryType::getAll(),
+                'manufacturers' => Manufacturer::getAll()
+            ], 'edit');
+        } else {
+            return $this->html([
+                'error' => $error,
+                'cpu' => $ram,
+                'manufacturers' => Manufacturer::getAll(),
+                'memoryTypes' => MemoryType::getAll()
+            ], 'add');
+        }
     }
 
 }

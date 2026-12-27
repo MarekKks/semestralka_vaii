@@ -50,48 +50,35 @@ class CpuController extends BaseController {
             $isEdit = (int) $request->value('id') > 0;
             $cpu = $isEdit ? $this->findCpu($request) : new Cpu();
 
+            $manufacturer = $data['manufacturer_id'] ?? null;
+            $socket = $data['socket_id'] ?? null;
+
             $name = $data['name'] ?? null;
             $price = $data['price'] ?? null;
 
-            if($name === null || $price === null) {
-                if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'cpu' => $cpu,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov aj cena';
-                    return $this->html([
-                        'error' => $error,
-                        'cpu' => $cpu,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+            if($name === null || $price === null || $manufacturer === null || $socket === null) {
+                $error = 'Musia byt vyplnenen vsetky polozky';
+                return $this->erroMessage($isEdit, $error, $cpu);
+            }
+
+            if(!is_numeric($manufacturer) || !is_numeric($socket) ) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $cpu);
+            }
+
+            if($manufacturer < 0 || $socket < 0) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $cpu);
+            }
+
+            if(Socket::getOne($socket) == null || Manufacturer::getOne($manufacturer) == null) {
+                $error = 'Chyba pri vlozeni';
+                return $this->erroMessage($isEdit, $error, $cpu);
             }
             
-
             if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
-                 if($isEdit) {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'cpu' => $cpu,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'edit');
-                } else {
-                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
-                    return $this->html([
-                        'error' => $error,
-                        'cpu' => $cpu,
-                        'sockets' => Socket::getAll(),
-                        'manufacturers' => Manufacturer::getAll()
-                    ], 'add');
-                }
+                 $error = 'Musia byt vyplnene vsetky polozky';
+                 return $this->erroMessage($isEdit, $error, $cpu);
             }
 
             $cpu->setFromRequest($request);
@@ -120,7 +107,23 @@ class CpuController extends BaseController {
         return $cpu;
     }
 
-
+    private function erroMessage(bool $isEdit, string $error, Cpu $cpu): Response {
+        if($isEdit) {
+            return $this->html([
+                'error' => $error,
+                'cpu' => $cpu,
+                'sockets' => Socket::getAll(),
+                'manufacturers' => Manufacturer::getAll()
+            ], 'edit');
+        } else {
+            return $this->html([
+                'error' => $error,
+                'cpu' => $cpu,
+                'sockets' => Socket::getAll(),
+                'manufacturers' => Manufacturer::getAll()
+            ], 'add');
+        }
+    }
 
 }
 
