@@ -15,6 +15,8 @@ class CpuController extends BaseController {
     public function index(Request $request): Response {
         return $this->html([
             'cpus' => Cpu::getAll(),
+            'sockets' => Socket::getAll(),
+            'manufacturers' => Manufacturer::getAll()
         ]);
     }
 

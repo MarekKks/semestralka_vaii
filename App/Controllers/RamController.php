@@ -14,7 +14,11 @@ use Framework\Http\Responses\Response;
 class RamController extends BaseController {
 
     public function index(Request $request): Response {
-        return $this->html(['rams' => Ram::getAll()]);
+        return $this->html([
+            'rams' => Ram::getAll(),
+            'manufacturers' => Manufacturer::getAll(),
+            'memoryTypes' => MemoryType::getAll()
+            ]);
     }
 
     public function add(Request $request): Response {

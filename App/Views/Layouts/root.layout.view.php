@@ -17,15 +17,15 @@
     <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
     <script src="<?= $link->asset('js/script.js') ?>"></script>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
-<header class="container-fluid d-flex justify-content-between align-items-center hlavna-navigacia">
-    <div class="d-flex align-items-center gap-3 gap-md-4 navigacia-obalka">
+<header class="hlavna-navigacia" >
+    <div class="navigacia-obalka">
         <a class="navigacia-link logo" href="<?= $link->url("home.index") ?>"> PCBuilder</a>
-        <nav class="d-flex gap-2 navigacia">
-            <a class="navigacia-link " href="<?= $link->url("home.index") ?>">Katalóg</a>
+        <nav class="navigacia">
+            <a class="navigacia-link" href="<?= $link->url("home.index") ?>">Katalóg</a>
             <?php if ($user->isLoggedIn()) { ?>
-            <a class="navigacia-link" href="<?= $link->url('compatibility.index') ?>">Kontrola kompatibility</a>
+            <a class="navigacia-link" href="<?= $link->url('compatibility.index') ?>">Kontrola kompatibility</>
                 <?php if ($user->getRole() === 'admin') { ?>
                     <a class="navigacia-link" href="<?= $link->url('cpu.index')?>">Sprava procesorov</a>
                     <a class="navigacia-link" href="<?= $link->url('motherboard.index')?>">Sprava maticnych dosiek</a>
@@ -34,21 +34,21 @@
             <?php } ?>
         </nav>
     </div>
-    <div class="d-flex align-items-center gap-3 uzivatel">
+    <div class="uzivatel">
         <?php if ($user->isLoggedIn()) { ?>
-            <span class="meno"><?= e($user->getName()) ?></span>
-            <a href="<?= $link->url('auth.logout') ?>" class="navigacia-link odhlasit">Odhlásiť</a>
+            <span ><?= e($user->getName()) ?></span>
+            <a class="navigacia-link odhlasit" href="<?= $link->url('auth.logout') ?>" >Odhlásiť</a>
         <?php } else { ?>
-            <a href="<?= $link->url('auth.login') ?>" class="navigacia-link prihlasit">Prihlásiť</a>
-            <a href="<?= $link->url('auth.register') ?>" class="navigacia-link registrovat">Registrovať</a>
+            <a class="navigacia-link" href="<?= $link->url('auth.login') ?>" >Prihlásiť</a>
+            <a class="navigacia-link" href="<?= $link->url('auth.register') ?>">Registrovať</a>
         <?php } ?>
     </div>
 </header>
 
 <?= $contentHTML ?>
 
-<footer class="hlavna-paticka text-center py-3 mt-auto">
-    <div class="container">
+<footer class="hlavna-paticka">
+    <div>
         <p class="mb-0">&copy; 2026 PCBuilder – Semestrálna aplikácia VAII</p>
     </div>
 </footer>

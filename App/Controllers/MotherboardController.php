@@ -15,7 +15,12 @@ use Framework\Http\Responses\Response;
 class MotherboardController extends BaseController {
 
     public function index(Request $request): Response {
-        return $this->html(['motherboards' => Motherboard::getAll()]);
+        return $this->html([
+            'motherboards' => Motherboard::getAll(),
+            'sockets' => Socket::getAll(),
+            'manufacturers' => Manufacturer::getAll(),
+            'memoryTypes' => MemoryType::getAll()
+        ]);
     }
 
     public function add(Request $request): Response {
@@ -71,6 +76,4 @@ class MotherboardController extends BaseController {
     }
 
 }
-
-
 ?>

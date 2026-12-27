@@ -7,7 +7,7 @@
 /** @var Framework\Support\LinkGenerator $link */
 ?>
 
-<form method="post" action="<?= $link->url('ram.save')?>">
+<form class="formular katalog obsah-karta" method="post" action="<?= $link->url('ram.save')?>">
     <input type="hidden" name="id" value="<?= $ram->getId()?>">
 
     <label for="name">Názov RAM</label>
@@ -39,6 +39,6 @@
         <?php }?>
     </select>
 
-    <button type="submit">Uložiť</button>
+    <button type="submit" class="tlacidlo">Uložiť</button>
 
 </form>

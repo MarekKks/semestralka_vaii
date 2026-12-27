@@ -7,7 +7,7 @@
 /** @var Framework\Support\LinkGenerator $link */
 ?>
 
-<form method="post" action="<?= $link->url('motherboard.save')?>">
+<form class="formular katalog obsah-karta" method="post" action="<?= $link->url('motherboard.save')?>">
     <input type="hidden" name="id" value="<?= $motherboard->getId()?>">
 
     <label for="name">Názov maticnej dosky</label>
@@ -53,6 +53,6 @@
 
 
 
-    <button type="submit">Uložiť</button>
+    <button type="submit" class="tlacidlo">Uložiť</button>
 
 </form>

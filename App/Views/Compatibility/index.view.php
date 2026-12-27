@@ -6,16 +6,16 @@
 /** @var \App\Models\Motherboard[] $motherboards */
 ?>
 
-<main class="container flex-grow-1 py-4">
-    <div>
+<main class="container flex-grow-1 py-4 kompatibilita obsah-karta">
+    <div class="obsah-kompatibility">
 
-        <div class="err">
+        <div class="err chyba">
             <?php if(isset($error) != null) {
                 e($error);
             }?>
         </div>
 
-        <form method="post" action="<?= $link->url('compatibility.check')?>">
+        <form class="formular" method="post" action="<?= $link->url('compatibility.check')?>">
             <section>
                 <label for="cpu_id">Procesor</label>
                 <select name="cpu_id" id="cpu_id">
@@ -66,26 +66,26 @@
                     <?php } ?>
                 </select>
             </section>
-            <button type="submit">Skontrolovať</button>
+            <button type="submit" class="tlacidlo">Skontrolovať</button>
         </form>
 
-        <div>            
+        <div class="vysledky">            
             <?php if(isset($cpuCompatible) != null) { ?>
-                <section>
+                <section class="polozka">
                     <?php if ($cpuCompatible) {?>
-                        <p><?= e('Maticna doska s CPU su kompatibilne') ?></p>
+                        <p class="stav ok"><?= e('Maticna doska s CPU su kompatibilne') ?></p>
                     <?php } else {?>
-                        <p><?= e('Maticna doska s CPU nie su kompatibilne') ?></p>
+                        <p class="stav chyba"><?= e('Maticna doska s CPU nie su kompatibilne') ?></p>
                     <?php }?>
                 </section>
             <?php }?>
 
             <?php if(isset($ramCompatible) != null) { ?>
-                <section>
+                <section class="polozka">
                     <?php if ($ramCompatible) {?>
-                        <p><?= e('Maticna doska s RAM su kompatibilne') ?></p>
+                        <p class="stav ok"><?= e('Maticna doska s RAM su kompatibilne') ?></p>
                     <?php } else {?>
-                        <p><?= e('Maticna doska s RAM nie su kompatibilne') ?></p>
+                        <p class="stav chyba"><?= e('Maticna doska s RAM nie su kompatibilne') ?></p>
                     <?php }?>
                 </section>
             <?php }?>
