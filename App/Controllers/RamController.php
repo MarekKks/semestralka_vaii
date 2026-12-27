@@ -111,14 +111,14 @@ class RamController extends BaseController {
         if($isEdit) {
             return $this->html([
                 'error' => $error,
-                'cpu' => $ram,
+                'ram' => $ram,
                 'memoryTypes' => MemoryType::getAll(),
                 'manufacturers' => Manufacturer::getAll()
             ], 'edit');
         } else {
             return $this->html([
                 'error' => $error,
-                'cpu' => $ram,
+                'ram' => $ram,
                 'manufacturers' => Manufacturer::getAll(),
                 'memoryTypes' => MemoryType::getAll()
             ], 'add');
