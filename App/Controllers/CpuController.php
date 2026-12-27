@@ -44,7 +44,56 @@ class CpuController extends BaseController {
 
     public function save(Request $request): Response {
         if ($request->isPost() && $this->user->isLoggedIn() && $this->user->getRole() == 'admin') {
-            $cpu = (int)$request->value('id') > 0 ? $this->findCpu($request) : new Cpu();
+        
+            $data = $request->post();
+            $error = null;
+            $isEdit = (int) $request->value('id') > 0;
+            $cpu = $isEdit ? $this->findCpu($request) : new Cpu();
+
+            $name = $data['name'] ?? null;
+            $price = $data['price'] ?? null;
+
+            if($name === null || $price === null) {
+                if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'cpu' => $cpu,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'cpu' => $cpu,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+            
+
+            if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
+                 if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'cpu' => $cpu,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'cpu' => $cpu,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+
             $cpu->setFromRequest($request);
             $cpu->save();
             return $this->redirect($this->url('cpu.index'));

@@ -49,7 +49,56 @@ class MotherboardController extends BaseController {
 
     public function save(Request $request): Response {
         if ($request->isPost() && $this->user->isLoggedIn() && $this->user->getRole() == 'admin') {
-            $motherboard = (int)$request->value('id') > 0 ? $this->findMotherboard($request) : new Motherboard();
+
+            $data = $request->post();
+            $error = null;
+            $isEdit = (int) $request->value('id') > 0;
+            $motherboard = $isEdit ? $this->findMotherboard($request) : new Motherboard();
+
+            $name = $data['name'] ?? null;
+            $price = $data['price'] ?? null;
+
+            if($name === null || $price === null) {
+                if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'motherboard' => $motherboard,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'motherboard' => $motherboard,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+            
+
+            if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
+                 if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'motherboard' => $motherboard,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'motherboard' => $motherboard,
+                        'sockets' => Socket::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+            
             $motherboard->setFromRequest($request);
             $motherboard->save();
             return $this->redirect($this->url('motherboard.index'));

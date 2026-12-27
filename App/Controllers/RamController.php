@@ -45,7 +45,55 @@ class RamController extends BaseController {
 
     public function save(Request $request): Response {
         if ($request->isPost() && $this->user->isLoggedIn() && $this->user->getRole() == 'admin') {
-            $ram = (int)$request->value('id') > 0 ? $this->findRam($request) : new Ram();
+
+            $data = $request->post();
+            $error = null;
+            $isEdit = (int) $request->value('id') > 0;
+            $ram = $isEdit ? $this->findRam($request) : new Ram();
+
+            $name = $data['name'] ?? null;
+            $price = $data['price'] ?? null;
+
+            if($name === null || $price === null) {
+                if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'ram' => $ram,
+                        'memoryTypes' => MemoryType::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov aj cena';
+                    return $this->html([
+                        'error' => $error,
+                        'ram' => $ram,
+                        'memoryTypes' => MemoryType::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+
+            if(!is_string($name) || trim($name) == '' || !is_numeric($price) || $price < 0) {
+                 if($isEdit) {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'ram' => $ram,
+                        'memoryTypes' => MemoryType::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'edit');
+                } else {
+                    $error = 'Musi byt vyplneny nazov a cena nemoze byt zaporna';
+                    return $this->html([
+                        'error' => $error,
+                        'ram' => $ram,
+                        'memoryTypes' => MemoryType::getAll(),
+                        'manufacturers' => Manufacturer::getAll()
+                    ], 'add');
+                }
+            }
+
             $ram->setFromRequest($request);
             $ram->save();
             return $this->redirect($this->url('ram.index'));
